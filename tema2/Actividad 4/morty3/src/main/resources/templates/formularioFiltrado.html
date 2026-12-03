@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+        <html lang="en">
+        <head>
+        <meta charset="UTF-8">
+        <title>Formulario</title>
+</head>
+<body>
+<form th:fragment="filtrado" th:action="@{/characters/filtrado}" th:object="${filtrado}" method="get">
+    <label>Nombre:</label>
+    <input type="text" th:field="*{name}"/>
+    <label>Nombre Localizacion:</label>
+    <input type="text" th:field="*{location_name}"/>
+    <button type="submit">Enviar</button>
+</form>
+</body>
+</html>
