@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<a th:href="@{/jugadores/crear}">Crear jugador</a>
+<table>
+    <thead>
+    <tr>
+        <th>Nombre</th>
+        <th>Dorsal</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="j : ${jugadores}">
+        <td th:text="${j.name}"></td>
+        <td th:text="${j.dorsal}"></td>
+        <td>
+            <a th:href="@{|/jugadores/detalles/${j.dni}|}">View</a>
+            <a th:href="@{|/jugadores/delete/${j.dni}|}">Borrar</a>
+
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

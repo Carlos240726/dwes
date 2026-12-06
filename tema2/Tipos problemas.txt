@@ -1,0 +1,50 @@
+1. Cómo leer un error en 15 segundos sin internet
+Si no arranca (Application run failed):
+
+Ve al final del bloque o busca la última línea con Caused by:.
+
+Si dice PlaceholderResolutionException, revisa ${...} en @GetMapping / @PostMapping (las rutas van con {...}, sin $).
+
+Si dice BeanCreationException o UnsatisfiedDependencyException, mira qué bean menciona y revisa constructores, repositorios o anotaciones (@Controller, @Service, @Repository).
+
+Si da error 500 al abrir una página (TemplateInputException / ParseException):
+
+Mira la línea que indica qué plantilla y qué línea/columna falló: (template: "jugadores/listado" - line 22, col 16).
+
+Si dice NotReadablePropertyException: Invalid property 'X', el th:field="*{X}" no coincide con el nombre exacto del campo/getter en el DTO.
+
+Si dice SpelEvaluationException o only variable expressions (${...}) are allowed, revisa ${...} en th:object="${...}", th:text="${...}" y variables del th:each.
+
+Si da error 404 (No static resource ...):
+
+Spring no encontró un @GetMapping para esa URL y pensó que era un archivo estático.
+
+Comprueba: (a) que el th:href o th:action empiece por / o use @{|/ruta/${var}|} bien escrito, (b) que el controlador tenga el prefijo @RequestMapping correcto y (c) que hiciste Rebuild / Restart tras editar HTML.
+
+Si da error 400 (Bad Request / typeMismatch):
+
+Un dato del formulario no se puede convertir al tipo Java del DTO (<input type="datetime-local"> para un LocalDate, texto en un Integer/Float, o un <select> devolviendo un id cuando el campo es un objeto sin conversor).
+
+Si da StackOverflowError con entidades:
+
+Casi siempre es @Data en entidades JPA con relaciones bidireccionales (toString() / hashCode() llamándose en bucle). Pon @Getter y @Setter (o @ToString.Exclude / @EqualsAndHashCode.Exclude en las relaciones).
+
+2. Checklist rápido antes de dar por bueno un ejercicio mañana
+Entidades (@Entity): @Table(name = "..."), @Getter y @Setter (evita @Data en relaciones bidireccionales) y ten cuidado al borrar registros referenciados por FK (equipo_id, capitan).
+
+DTOs y validación: anotaciones en el DTO (@NotBlank, @NotNull, @Size(min=9, max=9), @Min, @Max), @Valid + BindingResult en el @PostMapping, y <span th:errors="*{campo}"> en el HTML.
+
+Formularios Thymeleaf: th:action="@{/...}", th:object="${objeto}", th:field="*{campo}" y botón type="submit".
+
+Redirecciones: tras un POST que guarda o borra, haz return "redirect:/ruta"; (con / inicial) para no repetir el envío ni dejarte el Model sin datos.
+
+3. Simulacro exprés de 10 minutos hoy
+Haz esto una vez de memoria sin mirar código anterior:
+
+Escribe de cabeza un @PostMapping con @Valid, BindingResult y vuelta al formulario si hasErrors().
+
+Escribe un <form> en Thymeleaf con th:action, th:object y th:errors.
+
+Escribe un enlace con th:href que pase un {id} o {dni} a un @GetMapping("/{dni}").
+
+Si quieres, haz ahora ese mini-simulacro de memoria o dime sobre qué parte del temario quieres que te haga un test rápido de repaso.

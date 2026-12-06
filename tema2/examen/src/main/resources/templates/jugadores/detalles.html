@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <h1 th:text="${jugador.name}"></h1>
+    <p>Dni: <span th:text="${jugador.dni}"></span></p>
+    <p>Salario: <span th:text="${jugador.salario}"></span></p>
+    <p>Dorsal: <span th:text="${jugador.dorsal}"></span></p>
+    <p>Equipo: <span th:text="${jugador.equipo}"></span></p>
+    <p>Capitan: <span th:if="${jugador.capitan}">Si</span></p>
+</body>
+</html>

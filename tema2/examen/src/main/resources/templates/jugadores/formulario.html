@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <form th:action="@{/jugadores/guardar}" th:object="${jugador}" method="post">
+        <label>Dni</label>
+        <input type="text" th:field="*{dni}">
+        <label>Nombre</label>
+        <input type="text" th:field="*{name}">
+        <label>Salario</label>
+        <input type="text" th:field="*{salario}">
+        <label>Dorsal</label>
+        <input type="text" th:field="*{dorsal}">
+        <label>Equipo</label>
+        <select id="location" th:field="*{equipo}">
+            <option th:each="equipo : ${equipos}" th:value="${equipo.getId()}" th:text="${equipo.getName()}"></option>
+        </select>
+        <button type="submit">Enviar</button>
+    </form>
+</body>
+</html>
