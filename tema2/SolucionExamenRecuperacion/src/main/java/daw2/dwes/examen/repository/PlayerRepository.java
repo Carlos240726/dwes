@@ -1,0 +1,21 @@
+package daw2.dwes.examen.repository;
+
+import daw2.dwes.examen.model.Player;
+import org.springframework.data.jpa.repository.JpaRepository;
+// import org.springframework.data.jpa.repository.Query;
+
+import java.util.List;
+
+public interface PlayerRepository extends JpaRepository<Player, String> {
+
+    // @Query("""
+    //        SELECT p FROM Player p
+    //        WHERE LOWER(p.name) LIKE CONCAT(LOWER(:prefix), '%')
+    //           OR LOWER(p.team.name) LIKE CONCAT(LOWER(:prefix), '%')
+    //        ORDER BY p.name
+    //        """)
+    //List<Player> findByNameOrTeamPrefix(@Param("prefix") String prefix);
+
+    List<Player> findByNameStartingWithIgnoreCaseOrTeam_NameStartingWithIgnoreCaseOrderByNameAsc(
+            String playerPrefix, String teamPrefix);
+}
